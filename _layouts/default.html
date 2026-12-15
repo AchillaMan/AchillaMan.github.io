@@ -6,6 +6,12 @@
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name | default: "Achilla" }}</title>
     <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | default: site.description }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('theme') || 'night';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 </head>
 <body>
     <div class="book-shell" id="book-shell">
@@ -59,6 +65,19 @@
                     <span>{{ site.name | default: "achillaman.github.io" }}</span>
                 </div>
                 <div class="topbar-right">
+                    <select class="theme-select" id="theme-select" aria-label="Theme">
+                        <option value="night">Night</option>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="gruvbox">Gruvbox</option>
+                        <option value="nord">Nord</option>
+                        <option value="kanagawa">Kanagawa</option>
+                        <option value="catppuccin">Catppuccin</option>
+                        <option value="solarized-dark">Solarized Dark</option>
+                        <option value="dracula-soft">Dracula Soft</option>
+                        <option value="everfrost-dark">Everfrost Dark</option>
+                        <option value="rose-pine">Rose Pine</option>
+                    </select>
                     <a class="icon-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">github</a>
                 </div>
             </header>
@@ -75,11 +94,21 @@
         (function () {
             var shell = document.getElementById('book-shell');
             var btn = document.getElementById('sidebar-toggle');
-            if (!shell || !btn) return;
-            btn.addEventListener('click', function () {
-                var collapsed = shell.classList.toggle('sidebar-collapsed');
-                btn.setAttribute('aria-expanded', String(!collapsed));
-            });
+            if (shell && btn) {
+                btn.addEventListener('click', function () {
+                    var collapsed = shell.classList.toggle('sidebar-collapsed');
+                    btn.setAttribute('aria-expanded', String(!collapsed));
+                });
+            }
+
+            var select = document.getElementById('theme-select');
+            if (select) {
+                select.value = document.documentElement.getAttribute('data-theme') || 'night';
+                select.addEventListener('change', function () {
+                    document.documentElement.setAttribute('data-theme', select.value);
+                    localStorage.setItem('theme', select.value);
+                });
+            }
         })();
     </script>
 </body>
