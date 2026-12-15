@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "x86-64 Assembly"
-permalink: /notes/x86-64-assembly/
+title: "x86-64 assembly"
+permalink: /notes/x86-64_assembly/
 ---
 
 # x86-64 Assembly
