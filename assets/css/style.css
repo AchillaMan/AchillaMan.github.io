@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
     --bg-page: #12151c;
-    --bg-card: #181c26;
-    --bg-card-hover: #1e2430;
+    --bg-surface: #181c26;
+    --bg-surface-hover: #1e2330;
     --bg-code: #0d1016;
-    --text-main: #e2e7f0;
-    --text-muted: #98a2b3;
-    --text-faint: #6c7688;
+    --text-primary: #e2e7f0;
+    --text-secondary: #98a2b3;
+    --text-muted: #6c7688;
     --accent: #7aa2f7;
-    --accent-soft: rgba(122, 162, 247, 0.14);
-    --border: #262d3d;
-    --border-strong: #374157;
+    --accent-bg: rgba(122, 162, 247, 0.12);
+    --line: #242a38;
+    --line-hover: #343d52;
 }
 
 *,
@@ -28,17 +28,21 @@ html {
 body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    min-height: 100vh;
     background-color: var(--bg-page);
-    color: var(--text-main);
+    color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
 }
 
+/* Full-page layout container */
 .container {
-    max-width: 880px;
+    width: 100%;
+    max-width: 1360px;
     margin: 0 auto;
-    padding: 28px 22px 72px;
+    padding: 28px clamp(18px, 4vw, 48px) 80px;
 }
 
 /* Navigation */
@@ -48,18 +52,19 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
+    width: 100%;
     padding-bottom: 18px;
     margin-bottom: 36px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
 }
 
 .logo {
     font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--text-main);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--text-primary);
     text-decoration: none;
-    letter-spacing: -0.02em;
+    transition: color 0.15s ease;
 }
 
 .logo:hover {
@@ -69,75 +74,83 @@ body {
 .nav-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-links a {
-    color: var(--text-muted);
+    color: var(--text-secondary);
     text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     padding: 4px 0;
-    border-bottom: 2px solid transparent;
+    border-bottom: 1.5px solid transparent;
     transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-links a:hover {
-    color: var(--text-main);
+    color: var(--text-primary);
     border-bottom-color: var(--accent);
 }
 
-/* Headings & Prose */
+/* Main content & typography */
+.content {
+    width: 100%;
+}
+
 .content h1,
 .content h2,
 .content h3 {
-    font-family: 'Inter', sans-serif;
     color: #f3f6fb;
     line-height: 1.35;
-    margin-top: 32px;
-    margin-bottom: 12px;
+    font-weight: 600;
 }
 
 .content h1 {
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin-top: 0;
+    font-size: 1.8rem;
+    margin: 0 0 14px;
 }
 
 .content h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
+    font-size: 1.2rem;
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
 }
 
 .content h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1.02rem;
+    margin: 24px 0 8px;
+}
+
+.content p,
+.content ul,
+.content ol,
+.content blockquote {
+    max-width: 78ch;
 }
 
 .content p {
-    margin-top: 0;
-    margin-bottom: 16px;
-    color: var(--text-main);
+    margin: 0 0 16px;
+    color: var(--text-primary);
 }
 
 .content a {
     color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(122, 162, 247, 0.35);
+    border-bottom: 1px solid rgba(122, 162, 247, 0.3);
+    transition: border-color 0.15s ease;
 }
 
 .content a:hover {
     border-bottom-color: var(--accent);
 }
 
-/* Hero block */
+/* Hero / intro section */
 .hero {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 28px;
     margin-bottom: 32px;
 }
 
@@ -145,30 +158,30 @@ body {
     margin-bottom: 0;
 }
 
-/* Cards grid (writeups & research) */
+/* Writeup & research card grid */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
     margin-top: 16px;
+    width: 100%;
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
     text-decoration: none;
-    color: var(--text-main);
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .card:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    background-color: var(--bg-surface-hover);
+    border-color: var(--line-hover);
 }
 
 .card h3 {
@@ -179,26 +192,28 @@ body {
 
 .card p {
     margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
+    max-width: none;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
-/* Archive list items */
+/* Archive rows */
 .card-archive {
     display: block;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 12px 16px;
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px 18px;
     text-decoration: none;
-    color: var(--text-main);
+    color: var(--text-primary);
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .card-archive:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-strong);
+    background-color: var(--bg-surface-hover);
+    border-color: var(--line-hover);
 }
 
 .card-header {
@@ -211,19 +226,17 @@ body {
 .badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid rgba(122, 162, 247, 0.28);
-    border-radius: 4px;
-    padding: 2px 7px;
+    background-color: var(--accent-bg);
+    border-radius: 5px;
+    padding: 2px 8px;
 }
 
 .date {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--text-faint);
+    font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
 .tags {
@@ -235,29 +248,30 @@ body {
 
 .tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
     background-color: var(--bg-code);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 8px;
 }
 
-/* Code & disassembly blocks */
+/* Inline code and disassembly/exploit blocks */
 code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88em;
     background-color: var(--bg-code);
-    color: #c0caf5;
-    padding: 2px 5px;
-    border-radius: 4px;
+    color: #c8d3f5;
+    padding: 2px 6px;
+    border-radius: 5px;
 }
 
 pre {
+    width: 100%;
     background-color: var(--bg-code);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
     overflow-x: auto;
     line-height: 1.55;
     margin: 18px 0;
@@ -267,5 +281,5 @@ pre code {
     background: transparent;
     padding: 0;
     font-size: 0.86rem;
-    color: var(--text-main);
+    color: var(--text-primary);
 }
