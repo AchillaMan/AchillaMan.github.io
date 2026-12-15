@@ -33,7 +33,7 @@ body {
     color: var(--text-main);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    line-height: 1.75;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -238,7 +238,13 @@ body {
 }
 
 .page-inner p {
-    margin: 0 0 16px;
+    margin: 0 0 10px;
+    line-height: 1.55;
+}
+
+.page-inner li {
+    margin-bottom: 4px;
+    line-height: 1.5;
 }
 
 .page-inner a {
