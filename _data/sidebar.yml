@@ -8,22 +8,22 @@
 
 - num: "2."
   title: "Writeups & Archive"
-  url: "/writeups/"
+  url: "/writeups.html"
   children:
     - num: "2.1."
       title: "Notable Writeups"
-      url: "/writeups/"
+      url: "/writeups.html"
     - num: "2.2."
       title: "Full Archive"
       url: "/archive/"
     - num: "2.3."
       title: "Research"
-      url: "/research/"
+      url: "/research.html"
 
 - num: "3."
   title: "Notes"
-  url: "/notes/"
+  url: "/notes.html"
   children:
     - num: "3.1."
       title: "All Notes"
-      url: "/notes/"
+      url: "/notes.html"

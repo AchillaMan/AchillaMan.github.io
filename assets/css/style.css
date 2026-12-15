@@ -333,6 +333,11 @@ body {
     margin-top: 12px;
 }
 
+.tags-inline {
+    margin-top: 0;
+    margin-left: auto;
+}
+
 .tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
@@ -341,6 +346,43 @@ body {
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     padding: 2px 7px;
+}
+
+.archive-year {
+    margin-top: 32px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.archive-title {
+    color: var(--text-bright);
+    font-size: 0.95rem;
+}
+
+.page-inner ul,
+.page-inner ol {
+    padding-left: 22px;
+}
+
+.page-inner img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+blockquote {
+    margin: 18px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    background: rgba(130, 170, 255, 0.06);
+    color: var(--text-bright);
 }
 
 /* Code & Disassembly Blocks */

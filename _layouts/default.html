@@ -1,30 +1,45 @@
-<aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
-    <nav class="toc-nav">
-        <ol class="toc-root">
-            {% for ch in site.data.sidebar %}
-            <li class="toc-item toc-level-1">
-                <a href="{{ ch.url | relative_url }}" class="toc-link {% if page.url == ch.url %}active{% endif %}">
-                    <span class="toc-num">{{ ch.num }}</span>
-                    <span class="toc-text">{{ ch.title }}</span>
-                </a>
-
-                {% if ch.children %}
-                <ol class="toc-sublist">
-                    {% for sub in ch.children %}
-                    <li class="toc-item toc-level-2">
-                        <a href="{{ sub.url | relative_url }}" class="toc-link {% if page.url == sub.url %}active{% endif %}">
-                            <span class="toc-num">{{ sub.num }}</span>
-                            <span class="toc-text">{{ sub.title }}</span>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name | default: "Achilles" }}</title>
+    <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | default: site.description }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+    <div class="book-shell" id="book-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <nav class="toc-nav">
+                <ol class="toc-root">
+                    {% for ch in site.data.sidebar %}
+                    <li class="toc-item toc-level-1">
+                        <a href="{{ ch.url | relative_url }}" class="toc-link {% if page.url == ch.url %}active{% endif %}">
+                            <span class="toc-num">{{ ch.num }}</span>
+                            <span class="toc-text">{{ ch.title }}</span>
                         </a>
 
-                        {% if sub.children %}
+                        {% if ch.children %}
                         <ol class="toc-sublist">
-                            {% for leaf in sub.children %}
-                            <li class="toc-item toc-level-3">
-                                <a href="{{ leaf.url | relative_url }}" class="toc-link {% if page.url == leaf.url %}active{% endif %}">
-                                    <span class="toc-num">{{ leaf.num }}</span>
-                                    <span class="toc-text">{{ leaf.title }}</span>
+                            {% for sub in ch.children %}
+                            <li class="toc-item toc-level-2">
+                                <a href="{{ sub.url | relative_url }}" class="toc-link {% if page.url == sub.url %}active{% endif %}">
+                                    <span class="toc-num">{{ sub.num }}</span>
+                                    <span class="toc-text">{{ sub.title }}</span>
                                 </a>
+
+                                {% if sub.children %}
+                                <ol class="toc-sublist">
+                                    {% for leaf in sub.children %}
+                                    <li class="toc-item toc-level-3">
+                                        <a href="{{ leaf.url | relative_url }}" class="toc-link {% if page.url == leaf.url %}active{% endif %}">
+                                            <span class="toc-num">{{ leaf.num }}</span>
+                                            <span class="toc-text">{{ leaf.title }}</span>
+                                        </a>
+                                    </li>
+                                    {% endfor %}
+                                </ol>
+                                {% endif %}
                             </li>
                             {% endfor %}
                         </ol>
@@ -32,9 +47,40 @@
                     </li>
                     {% endfor %}
                 </ol>
-                {% endif %}
-            </li>
-            {% endfor %}
-        </ol>
-    </nav>
-</aside>
+            </nav>
+        </aside>
+
+        <div class="main-pane">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true" type="button">☰</button>
+                </div>
+                <div class="topbar-center">
+                    <span>{{ site.name | default: "achillaman.github.io" }}</span>
+                </div>
+                <div class="topbar-right">
+                    <a class="icon-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">github</a>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="page-inner">
+                    {{ content }}
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var shell = document.getElementById('book-shell');
+            var btn = document.getElementById('sidebar-toggle');
+            if (!shell || !btn) return;
+            btn.addEventListener('click', function () {
+                var collapsed = shell.classList.toggle('sidebar-collapsed');
+                btn.setAttribute('aria-expanded', String(!collapsed));
+            });
+        })();
+    </script>
+</body>
+</html>
