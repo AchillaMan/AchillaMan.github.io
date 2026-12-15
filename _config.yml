@@ -1,4 +1,11 @@
 name: 0xWriteups
 description: CTF Writeups and Security Research
+url: "https://achillaman.github.io"
+baseurl: ""
 markdown: kramdown
 permalink: /writeups/:title/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
