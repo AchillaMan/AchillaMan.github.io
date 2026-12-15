@@ -33,7 +33,7 @@ body {
     color: var(--text-main);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 1.35;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -197,12 +197,15 @@ body {
 .page-content {
     flex: 1;
     width: 100%;
-    padding: 36px clamp(20px, 5vw, 56px) 84px;
+    padding: 24px clamp(18px, 4vw, 44px) 56px;
 }
 
 .page-inner {
     max-width: 1040px;
     margin: 0 auto;
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .page-inner h1,
@@ -215,19 +218,19 @@ body {
 
 .page-inner h1 {
     font-size: 1.9rem;
-    margin: 0 0 16px;
+    margin: 0 0 12px;
 }
 
 .page-inner h2 {
     font-size: 1.25rem;
-    margin: 36px 0 14px;
-    padding-bottom: 8px;
+    margin: 24px 0 10px;
+    padding-bottom: 6px;
     border-bottom: 1px solid var(--border);
 }
 
 .page-inner h3 {
     font-size: 1.04rem;
-    margin: 22px 0 8px;
+    margin: 16px 0 6px;
 }
 
 .page-inner p,
@@ -238,13 +241,18 @@ body {
 }
 
 .page-inner p {
+    margin: 0 0 6px;
+    line-height: 1.4;
+}
+
+.page-inner ul,
+.page-inner ol {
     margin: 0 0 10px;
-    line-height: 1.55;
 }
 
 .page-inner li {
-    margin-bottom: 4px;
-    line-height: 1.5;
+    margin-bottom: 2px;
+    line-height: 1.4;
 }
 
 .page-inner a {
@@ -260,11 +268,11 @@ body {
 
 /* Hero & Cards */
 .hero {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 22px 26px;
-    margin-bottom: 28px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 18px;
 }
 
 .hero p:last-child {
@@ -405,9 +413,9 @@ pre {
     background-color: var(--bg-code);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     overflow-x: auto;
-    margin: 18px 0;
+    margin: 12px 0;
 }
 
 pre code {
