@@ -3,36 +3,26 @@
 <head>
     <meta name="google-site-verification" content="Uuw8Z5FoPwVijD80XZmEp8xgcC2g53TVmwopilOzATE" />
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% seo %}
     <title>{{ page.title | default: "~/research/writeups" }}</title>
-    <!-- Link to the new brutalist CSS -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
-    <div class="wisp-container">
-        <div class="wisp"></div>
-        <div class="wisp"></div>
-        <div class="wisp"></div>
-        <div class="wisp"></div>
-        <div class="wisp"></div>
-    </div>
-    <!-- CRT Scanlines overlay -->
-    <div class="scanlines"></div>
-
     <div class="container">
-        <nav>
+        <nav class="site-nav">
             <a href="{{ '/' | relative_url }}" class="logo">achilla</a>
             <div class="nav-links">
-                <a href="{{ '/writeups' | relative_url }}">writeups</a>
+                <a href="{{ '/writeups/' | relative_url }}">writeups</a>
                 <a href="{{ '/archive/' | relative_url }}">archive</a>
                 <a href="{{ '/research/' | relative_url }}">research</a>
-                <a href="https://github.com/AchillaMan" target="_blank">GitHub</a>
+                <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
         </nav>
-    
-        {{ content }}
-    
-        <br><br>
+
+        <main class="content">
+            {{ content }}
+        </main>
     </div>
 </body>
 </html>
