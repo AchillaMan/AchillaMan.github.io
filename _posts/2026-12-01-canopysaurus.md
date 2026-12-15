@@ -2,7 +2,7 @@
 layout: default
 title: "CSCG 2026 - canopysaurus"
 category: "pwn - medium"
-tags: [x86-x64, automotive, heap]
+tags: [x86-64, automotive, heap]
 date: 2026-12-01
 ---
 
