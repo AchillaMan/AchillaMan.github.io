@@ -1,0 +1,24 @@
+---
+layout: default
+title: "~/notes"
+---
+
+<div class="hero">
+    <h1>Notes</h1>
+    <p>Quick technical notes, snippets, and working observations from pwn, reversing, and study sessions.</p>
+</div>
+
+<div class="grid">
+    {% for post in site.categories.Notes %}
+    <a href="{{ post.url | relative_url }}" class="card">
+        <div class="card-header">
+            {% if post.category %}
+            <span class="badge">{{ post.category | upcase }}</span>
+            {% endif %}
+            <span class="date">{{ post.date | date: "%b %Y" }}</span>
+        </div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
+    </a>
+    {% endfor %}
+</div>

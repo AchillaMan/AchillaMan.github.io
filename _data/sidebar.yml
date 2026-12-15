@@ -1,15 +1,13 @@
-- title: "1. Introduction"
-  url: "/course/"
+- title: "1.0 Introduction"
   children:
-    - title: "1.1. Whoami & Focus"
+    - title: "1.1 Whoami"
       url: "/"
-    - title: "1.2. Research & Notes"
-      url: "/research/"
 
-- title: "2. Writeups & Archive"
-  url: "/writeups/"
+- title: "2.0 Writeups & Archive"
   children:
-    - title: "2.1. Notable Writeups"
+    - title: "2.1 Notable Writeups"
       url: "/writeups/"
-    - title: "2.2. Full Archive"
+    - title: "2.2 Full Archive"
       url: "/archive/"
+    - title: "2.3"
+      url: "/research/"

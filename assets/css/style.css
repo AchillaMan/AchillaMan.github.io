@@ -1,17 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-    --bg-main: #141211;
-    --bg-rail: #191615;
-    --bg-surface: #1e1b19;
-    --bg-surface-hover: #26221f;
-    --bg-code: #0f0d0c;
-    --text-main: #dfd9d2;
-    --text-bright: #f4efe9;
-    --text-muted: #9c9288;
-    --accent: #e5a95c;
-    --accent-soft: rgba(229, 169, 92, 0.13);
-    --border: #2c2724;
+    --bg-main: #1e2030;
+    --bg-sidebar: #222436;
+    --bg-topbar: #191b29;
+    --bg-surface: #24263a;
+    --bg-surface-hover: #2c2f47;
+    --bg-code: #161824;
+    --text-main: #a9b1d6;
+    --text-bright: #c8d3f5;
+    --text-muted: #767fa8;
+    --accent: #82aaff;
+    --accent-cyan: #86e1fc;
+    --accent-purple: #c099ff;
+    --accent-soft: rgba(130, 170, 255, 0.14);
+    --border: #2f334d;
+    --border-subtle: #282b42;
 }
 
 *,
@@ -33,20 +37,20 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Full-page layout */
+/* Full-viewport split shell */
 .book-shell {
     display: flex;
     min-height: 100vh;
     width: 100%;
 }
 
-/* Left Navigation Rail */
+/* Left Numbered Outline Sidebar */
 .sidebar {
-    width: 276px;
-    min-width: 276px;
-    background-color: var(--bg-rail);
+    width: 290px;
+    min-width: 290px;
+    background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border);
-    padding: 22px 14px 48px;
+    padding: 16px 0 48px;
     position: sticky;
     top: 0;
     height: 100vh;
@@ -62,83 +66,69 @@ body {
     overflow: hidden;
 }
 
-.sidebar-header {
-    padding: 2px 10px 16px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+.toc-root,
+.toc-sublist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.sidebar-brand {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.chapter-list {
+.toc-link {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.chapter-group {
-    margin-top: 12px;
-}
-
-.chapter-link {
-    display: block;
-    padding: 6px 10px;
-    border-radius: 6px;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 16px;
     color: var(--text-main);
     text-decoration: none;
-    font-size: 0.89rem;
-    line-height: 1.45;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.chapter-link:hover {
-    background-color: var(--bg-surface-hover);
+.toc-link:hover {
+    background-color: rgba(200, 211, 245, 0.05);
     color: var(--text-bright);
 }
 
-.chapter-link.active {
-    color: var(--accent);
-    background-color: var(--accent-soft);
+.toc-link.active {
+    color: var(--accent-cyan);
     font-weight: 500;
+    background-color: var(--accent-soft);
 }
 
-.chapter-parent {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    padding-bottom: 4px;
+.toc-num {
+    font-weight: 700;
+    color: var(--text-bright);
+    flex-shrink: 0;
 }
 
-.chapter-parent:hover {
-    background-color: transparent;
+.toc-level-1 > .toc-link {
+    padding-left: 16px;
+    font-weight: 500;
+    color: var(--text-bright);
+}
+
+.toc-level-2 > .toc-link {
+    padding-left: 34px;
+    font-size: 0.86rem;
+}
+
+.toc-level-2 > .toc-link .toc-num {
+    font-weight: 600;
+    font-size: 0.84rem;
     color: var(--accent);
 }
 
-.chapter-children {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-top: 2px;
+.toc-level-3 > .toc-link {
+    padding-left: 52px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
 }
 
-.chapter-sub {
-    font-size: 0.86rem;
-    color: var(--text-main);
-    padding: 5px 10px 5px 16px;
-    border-left: 1px solid var(--border);
-    border-radius: 0 6px 6px 0;
-}
-
-.chapter-sub:hover {
-    border-left-color: var(--accent);
+.toc-level-3 > .toc-link .toc-num {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--accent-purple);
 }
 
 /* Main Content Pane */
@@ -154,12 +144,12 @@ body {
     position: sticky;
     top: 0;
     z-index: 10;
-    height: 52px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 22px;
-    background-color: var(--bg-main);
+    background-color: var(--bg-topbar);
     border-bottom: 1px solid var(--border);
 }
 
@@ -203,15 +193,15 @@ body {
     color: var(--accent);
 }
 
-/* Wide Reading Area */
+/* Full-Page Reading & Index Area */
 .page-content {
     flex: 1;
     width: 100%;
-    padding: 38px clamp(20px, 5vw, 60px) 88px;
+    padding: 36px clamp(20px, 5vw, 56px) 84px;
 }
 
 .page-inner {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
 }
 
@@ -225,19 +215,19 @@ body {
 
 .page-inner h1 {
     font-size: 1.9rem;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
 }
 
 .page-inner h2 {
     font-size: 1.25rem;
-    margin: 38px 0 14px;
-    padding-left: 12px;
-    border-left: 3px solid var(--accent);
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
 }
 
 .page-inner h3 {
-    font-size: 1.05rem;
-    margin: 24px 0 8px;
+    font-size: 1.04rem;
+    margin: 22px 0 8px;
 }
 
 .page-inner p,
@@ -254,20 +244,21 @@ body {
 .page-inner a {
     color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(229, 169, 92, 0.3);
+    border-bottom: 1px solid rgba(130, 170, 255, 0.3);
 }
 
 .page-inner a:hover {
-    border-bottom-color: var(--accent);
+    color: var(--accent-cyan);
+    border-bottom-color: var(--accent-cyan);
 }
 
-/* Blocks & Cards */
+/* Hero & Cards */
 .hero {
     background-color: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px 26px;
-    margin-bottom: 30px;
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 28px;
 }
 
 .hero p:last-child {
@@ -286,7 +277,7 @@ body {
     display: block;
     background-color: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 16px 18px;
     text-decoration: none;
     color: var(--text-main);
@@ -296,6 +287,7 @@ body {
 .card:hover,
 .card-archive:hover {
     background-color: var(--bg-surface-hover);
+    border-color: var(--accent);
 }
 
 .card h3 {
@@ -321,9 +313,10 @@ body {
 .badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border-radius: 5px;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    background-color: rgba(134, 225, 252, 0.12);
+    border-radius: 4px;
     padding: 2px 8px;
 }
 
@@ -343,27 +336,27 @@ body {
 .tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
-    color: var(--text-muted);
+    color: var(--accent-purple);
     background-color: var(--bg-code);
-    border: 1px solid var(--border);
-    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
     padding: 2px 7px;
 }
 
-/* Code Blocks */
+/* Code & Disassembly Blocks */
 code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88em;
     background-color: var(--bg-code);
-    color: var(--text-bright);
+    color: var(--accent-cyan);
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 pre {
     background-color: var(--bg-code);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 16px 18px;
     overflow-x: auto;
     margin: 18px 0;
@@ -373,20 +366,21 @@ pre code {
     background: transparent;
     padding: 0;
     font-size: 0.86rem;
+    color: var(--text-bright);
 }
 
 @media (max-width: 820px) {
     .sidebar {
         position: fixed;
         left: 0;
-        top: 52px;
-        height: calc(100vh - 52px);
+        top: 50px;
+        height: calc(100vh - 50px);
         z-index: 20;
     }
 
     .book-shell:not(.sidebar-collapsed) .sidebar {
-        width: 276px;
-        min-width: 276px;
+        width: 280px;
+        min-width: 280px;
     }
 
     .book-shell.sidebar-collapsed .sidebar {

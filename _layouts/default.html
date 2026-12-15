@@ -1,87 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta name="google-site-verification" content="Uuw8Z5FoPwVijD80XZmEp8xgcC2g53TVmwopilOzATE" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% seo %}
-    <title>{{ page.title | default: site.name }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
-<body class="book-body">
-    <div class="book-shell" id="bookShell">
-        <aside class="sidebar" id="sidebar" aria-label="Course and site navigation">
-            <div class="sidebar-header">
-                <a href="{{ '/' | relative_url }}" class="sidebar-brand">{{ site.name }}</a>
-            </div>
-
-            <nav class="chapter-list">
-                <a href="{{ '/' | relative_url }}" class="chapter-link {% if page.url == '/' %}active{% endif %}">
-                    Overview
-                </a>
-                <a href="{{ '/writeups/' | relative_url }}" class="chapter-link {% if page.url contains '/writeups' %}active{% endif %}">
-                    Writeups
-                </a>
-                <a href="{{ '/archive/' | relative_url }}" class="chapter-link {% if page.url contains '/archive' %}active{% endif %}">
-                    Archive
-                </a>
-                <a href="{{ '/research/' | relative_url }}" class="chapter-link {% if page.url contains '/research' %}active{% endif %}">
-                    Research
+<aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+    <nav class="toc-nav">
+        <ol class="toc-root">
+            {% for ch in site.data.sidebar %}
+            <li class="toc-item toc-level-1">
+                <a href="{{ ch.url | relative_url }}" class="toc-link {% if page.url == ch.url %}active{% endif %}">
+                    <span class="toc-num">{{ ch.num }}</span>
+                    <span class="toc-text">{{ ch.title }}</span>
                 </a>
 
-                {% for chapter in site.data.sidebar %}
-                <div class="chapter-group">
-                    <a href="{{ chapter.url | relative_url }}" class="chapter-link chapter-parent">
-                        {{ chapter.title }}
-                    </a>
-                    {% if chapter.children %}
-                    <div class="chapter-children">
-                        {% for sub in chapter.children %}
-                        <a href="{{ sub.url | relative_url }}" class="chapter-link chapter-sub">
-                            {{ sub.title }}
+                {% if ch.children %}
+                <ol class="toc-sublist">
+                    {% for sub in ch.children %}
+                    <li class="toc-item toc-level-2">
+                        <a href="{{ sub.url | relative_url }}" class="toc-link {% if page.url == sub.url %}active{% endif %}">
+                            <span class="toc-num">{{ sub.num }}</span>
+                            <span class="toc-text">{{ sub.title }}</span>
                         </a>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            </nav>
-        </aside>
 
-        <div class="main-pane">
-            <header class="topbar">
-                <div class="topbar-left">
-                    <button type="button" class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
-                        &#9776;
-                    </button>
-                </div>
-                <div class="topbar-center">
-                    <span>{{ page.title | default: site.name }}</span>
-                </div>
-                <div class="topbar-right">
-                    <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub">
-                        GitHub
-                    </a>
-                </div>
-            </header>
-
-            <main class="page-content">
-                <div class="page-inner">
-                    {{ content }}
-                </div>
-            </main>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            const shell = document.getElementById('bookShell');
-            const btn = document.getElementById('sidebarToggle');
-            if (!shell || !btn) return;
-            btn.addEventListener('click', function () {
-                shell.classList.toggle('sidebar-collapsed');
-            });
-        })();
-    </script>
-</body>
-</html>
+                        {% if sub.children %}
+                        <ol class="toc-sublist">
+                            {% for leaf in sub.children %}
+                            <li class="toc-item toc-level-3">
+                                <a href="{{ leaf.url | relative_url }}" class="toc-link {% if page.url == leaf.url %}active{% endif %}">
+                                    <span class="toc-num">{{ leaf.num }}</span>
+                                    <span class="toc-text">{{ leaf.title }}</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </nav>
+</aside>
