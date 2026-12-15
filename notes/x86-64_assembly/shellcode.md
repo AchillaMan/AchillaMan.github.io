@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Shellcode"
-permalink: /notes/x86-64-assembly/shellcode/
+permalink: /notes/x86-64_assembly/shellcode/
 ---
 
 # Shellcode

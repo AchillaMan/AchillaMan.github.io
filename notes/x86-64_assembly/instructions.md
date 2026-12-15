@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Instructions"
-permalink: /notes/x86-64-assembly/instructions/
+permalink: /notes/x86-64_assembly/instructions/
 ---
 
 # Instructions

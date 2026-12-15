@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Fastbin"
-permalink: /notes/heap/fastbin/
+permalink: /notes/glibc_heap/fastbin/
 ---
 
 # Fastbin

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Glibc heap"
+title: "glibc heap"
 permalink: /notes/glibc_heap/
 ---
 
-# Glibc heap 
+# glibc heap 
 
 Select a subtopic from the sidebar.

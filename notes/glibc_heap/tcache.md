@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "tcache"
-permalink: /notes/heap/tcache/
+permalink: /notes/glibc_heap/tcache/
 ---
 
 # tcache
