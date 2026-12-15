@@ -25,5 +25,8 @@
   url: "/notes/"
   children:
     - num: "3.1."
-      title: "All Notes"
-      url: "/notes/"
+      title: "x86-64 Assembly"
+      url: "/notes/x86-64-assembly/"
+    - num: "3.2."
+      title: "tcache"
+      url: "/notes/tcache/"
