@@ -6,4 +6,4 @@ permalink: /notes/x86-64-assembly/
 
 # x86-64 Assembly
 
-Write your x86-64 assembly notes here.
+Select a subtopic from the sidebar.
