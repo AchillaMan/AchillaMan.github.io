@@ -5,6 +5,7 @@ category: "pwn - medium"
 tags: [x86-64, linux, kernel, rop]
 date: 2026-07-10
 description: "my solution for the hello_rootkitty pwn challenge from fcsc 2020, we exploit a rootkit's memory flaw to get the flag"
+notable: true
 ---
 
 ## FCSC 2020 - pwn - hello rootkitty - medium

@@ -4,6 +4,7 @@ title: "FCSC 2024 - cheapolata"
 category: "pwn - medium"
 tags: [x86-64, heap, tcache, "glibc-2.27"]
 date: 2026-07-24
+notable: true
 ---
 
 ## FCSC 2024 - pwn - cheapolata - medium

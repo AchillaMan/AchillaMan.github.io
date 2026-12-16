@@ -1,29 +1,59 @@
 ---
 layout: default
-title: "~/whoami"
+title: "index"
 ---
 
-<div class="hero">
-    <h1>whoami?</h1>
-    <p>
-        I'm Achilles and I am 19 years old, I'm a university student currently enrolled in a engineering curicculum in Thessaloniki, Greece. I got introduced to cybersecurity through the annual
-        greek ctf competition for highschool students (PMDK). For the first 2 years cybersecurity was just some random hobby for me. Towards the end of 2025, I actually
-        started getting into it, specifically into pwn and rev. Through playing more in CTFs and on learning plaftorms, meeting people from the industry,
-        i actually started enjoying it more, it has since become a daily part of my life as something I enjoy and I am passionate about. I am currently targeting to reach a vulnerability researcher position.
+<section class="home-hero">
+    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
+    <h1 class="home-title">Achilles / <span class="home-name">achillaman</span></h1>
+    <p class="home-lead">
+        I am a 19 year old engineering student in Thessaloniki, Greece. I got into cybersecurity through the Greek CTF competition for high school students (PMDK), and it became a daily practice.
     </p>
-    <p>
-        I made this blog to share my challenge write ups, research and notes.
+    <p class="home-lead">
+        Main focus: binary exploitation and reverse engineering. This site contains writeups and research logs.
     </p>
-</div>
+    <div class="home-links">
+        <a class="pill-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">[github]</a>
+        <span class="pill-link pill-link-static">[discord: achillaman]</span>
+        <a class="pill-link" href="{{ '/writeups/' | relative_url }}">[writeups]</a>
+    </div>
+    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
+</section>
 
-<h2>Areas of focus</h2>
-<p>
-- <strong>pwn / binary exploitation</strong><br>
-- <strong>reverse engineering</strong>
-</p>
+<section class="home-section">
+    <div class="section-head">
+        <h2>--[ Latest Writeups ]--</h2>
+    </div>
+    <div class="post-list">
+        {% assign shown = 0 %}
+        {% assign notable_posts = site.posts | where_exp: "post", "post.notable == true" | sort: "date" | reverse %}
+        {% for post in notable_posts %}
+          {% if shown < 8 %}
+            <a class="post-row" href="{{ post.url | relative_url }}">
+                <span class="post-row-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+                <span class="post-row-main">
+                    <span class="post-row-title">{{ post.title }}</span>
+                    <span class="post-row-meta">{{ post.category | upcase }}</span>
+                </span>
+                <span class="post-row-tags">
+                    {% for tag in post.tags limit:3 %}<span class="tag">[{{ tag }}]</span>{% endfor %}
+                </span>
+            </a>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+    </div>
+    <a class="section-link" href="{{ '/writeups/' | relative_url }}">view all writeups -&gt;</a>
+</section>
 
-<h2>Contact</h2>
-<p>
-- GitHub: <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">github.com/AchillaMan</a><br>
-- Discord: <span>achillaman</span>
-</p>
+<section class="home-section home-grid">
+    <div>
+        <div class="section-head">
+            <h2>--[ Contact ]--</h2>
+        </div>
+        <ul class="focus-list">
+            <li><span class="focus-key">github</span><a class="focus-val focus-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">github.com/AchillaMan</a></li>
+            <li><span class="focus-key">discord</span><span class="focus-val">achillaman</span></li>
+        </ul>
+    </div>
+</section>

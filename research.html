@@ -1,28 +1,27 @@
 ---
 layout: default
-title: "~/research"
+title: "research"
 permalink: /research/
 ---
 
-<div class="hero">
+<section class="page-hero">
+    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
+    <p class="eyebrow">.:: INDEX ::.</p>
     <h1>Research</h1>
-    <p>Notes and research topics.</p>
-</div>
+    <p class="page-lead">Technical research and vulnerability analysis.</p>
+    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
+</section>
 
-<h2 id="archive">Research posts</h2>
-<div class="grid">
-    {% for post in site.categories.Research %}
-    <a href="{{ post.url | relative_url }}" class="card">
-        <div class="card-header">
-            {% if post.category %}
-            <span class="badge">{{ post.category | upcase }}</span>
-            {% else %}
-            <span class="badge">RESEARCH</span>
-            {% endif %}
-            <span class="date">{{ post.date | date: "%b %Y" }}</span>
-        </div>
-        <h3>{{ post.title }}</h3>
-        <p>{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
+<div class="post-list research-list">
+    {% assign research_entries = site.research | sort: "date" | reverse %}
+    {% for entry in research_entries %}
+    <a class="post-row" href="{{ entry.url | relative_url }}">
+        <span class="post-row-date">{{ entry.date | date: "%Y-%m-%d" }}</span>
+        <span class="post-row-main">
+            <span class="post-row-title">{{ entry.title }}</span>
+            <span class="post-row-meta">RESEARCH</span>
+            <span class="post-row-desc">{{ entry.description | default: entry.excerpt | strip_html | strip_newlines | truncatewords: 28 }}</span>
+        </span>
     </a>
     {% endfor %}
 </div>

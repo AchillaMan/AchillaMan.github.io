@@ -11,10 +11,10 @@
   url: "/writeups/"
   children:
     - num: "2.1."
-      title: "Notable Writeups"
+      title: "Notable CTF Writeups"
       url: "/writeups/"
     - num: "2.2."
-      title: "Full Archive"
+      title: "Full CTF Archive"
       url: "/archive/"
     - num: "2.3."
       title: "Research"
@@ -23,6 +23,7 @@
 - num: "3."
   title: "Notes"
   url: "/notes/"
+  hidden: true
   children:
     - num: "3.1."
       title: "x86-64 assembly"

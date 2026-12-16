@@ -7,6 +7,11 @@ markdown: kramdown
 highlighter: rouge
 permalink: /writeups/:title/
 
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
