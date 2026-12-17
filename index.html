@@ -36,7 +36,7 @@ title: "index"
                     <span class="post-row-meta">{{ post.category | upcase }}</span>
                 </span>
                 <span class="post-row-tags">
-                    {% for tag in post.tags limit:3 %}<span class="tag">[{{ tag }}]</span>{% endfor %}
+                    {% for tag in post.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
                 </span>
             </a>
             {% assign shown = shown | plus: 1 %}

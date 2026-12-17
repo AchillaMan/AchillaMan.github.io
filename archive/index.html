@@ -27,7 +27,7 @@ title: "archive"
                 <span class="post-row-meta">{% if post.category %}{{ post.category | upcase }}{% endif %}</span>
             </span>
             <span class="post-row-tags">
-                {% for tag in post.tags limit:3 %}<span class="tag">[{{ tag }}]</span>{% endfor %}
+                {% for tag in post.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
             </span>
         </a>
         {% endfor %}
