@@ -18,7 +18,7 @@
       url: "/archive/"
     - num: "2.3."
       title: "Research"
-      url: "/research/"
+      url: "/research_logs/"
 
 - num: "3."
   title: "Notes"

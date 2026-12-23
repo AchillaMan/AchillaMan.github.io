@@ -10,7 +10,7 @@ permalink: /writeups/:title/
 collections:
   research:
     output: true
-    permalink: /research/:name/
+    permalink: /research_logs/:name/
 
 plugins:
   - jekyll-sitemap
