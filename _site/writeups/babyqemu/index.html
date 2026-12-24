@@ -1,3 +1,4 @@
+<!-- heavily inspired by tmp0ut, un1fuzz -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,466 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HITB GSEC 2017 - babyqemu | Achilla</title>
     
-    <meta name="description" content="HITB GSEC - pwn - babyqemu">
+    <meta name="description" content="    ~ HITB GSEC 2017 - babyqemu ~">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body id="top">
-    <div class="scanlines" aria-hidden="true"></div>
-    <div class="wisp wisp-left" aria-hidden="true">
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 41%; animation-delay: -11s; animation-duration: 14s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 86%; animation-delay: -5s; animation-duration: 17s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 23%; animation-delay: -16s; animation-duration: 13s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 81%; animation-delay: -10s; animation-duration: 16s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 5%; animation-delay: -4s; animation-duration: 12s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 76%; animation-delay: -15s; animation-duration: 15s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 79%; animation-delay: -9s; animation-duration: 11s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 71%; animation-delay: -3s; animation-duration: 14s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 61%; animation-delay: -14s; animation-duration: 17s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 66%; animation-delay: -8s; animation-duration: 13s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 43%; animation-delay: -2s; animation-duration: 16s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 87%; animation-delay: -13s; animation-duration: 12s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 25%; animation-delay: -7s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 82%; animation-delay: -1s; animation-duration: 11s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 7%; animation-delay: -12s; animation-duration: 14s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 77%; animation-delay: -6s; animation-duration: 17s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 81%; animation-delay: -0s; animation-duration: 13s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 72%; animation-delay: -11s; animation-duration: 16s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 63%; animation-delay: -5s; animation-duration: 12s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 67%; animation-delay: -16s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 45%; animation-delay: -10s; animation-duration: 11s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 87%; animation-delay: -4s; animation-duration: 14s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 27%; animation-delay: -15s; animation-duration: 17s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 82%; animation-delay: -9s; animation-duration: 13s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 9%; animation-delay: -3s; animation-duration: 16s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 77%; animation-delay: -14s; animation-duration: 12s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 83%; animation-delay: -8s; animation-duration: 15s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 72%; animation-delay: -2s; animation-duration: 11s;">·</span>
-        
-    </div>
-    <div class="wisp wisp-right" aria-hidden="true">
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 41%; animation-delay: -9s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 25%; animation-delay: -18s; animation-duration: 12s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 23%; animation-delay: -8s; animation-duration: 17s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 20%; animation-delay: -17s; animation-duration: 14s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 5%; animation-delay: -7s; animation-duration: 11s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 15%; animation-delay: -16s; animation-duration: 16s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 79%; animation-delay: -6s; animation-duration: 13s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 10%; animation-delay: -15s; animation-duration: 10s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 61%; animation-delay: -5s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 5%; animation-delay: -14s; animation-duration: 12s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 43%; animation-delay: -4s; animation-duration: 17s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 26%; animation-delay: -13s; animation-duration: 14s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 25%; animation-delay: -3s; animation-duration: 11s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 21%; animation-delay: -12s; animation-duration: 16s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 7%; animation-delay: -2s; animation-duration: 13s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 16%; animation-delay: -11s; animation-duration: 10s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 81%; animation-delay: -1s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 11%; animation-delay: -10s; animation-duration: 12s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 63%; animation-delay: -0s; animation-duration: 17s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 6%; animation-delay: -9s; animation-duration: 14s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 45%; animation-delay: -18s; animation-duration: 11s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 26%; animation-delay: -8s; animation-duration: 16s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 27%; animation-delay: -17s; animation-duration: 13s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 21%; animation-delay: -7s; animation-duration: 10s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 9%; animation-delay: -16s; animation-duration: 15s;">·</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 16%; animation-delay: -6s; animation-duration: 12s;">*</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 83%; animation-delay: -15s; animation-duration: 17s;">+</span>
-        
-        
-        
-        
-        
-        
-        
-        <span class="wisp-star" style="left: 11%; animation-delay: -5s; animation-duration: 14s;">·</span>
-        
-    </div>
-
     <div class="terminal">
         <div class="nav">
             <a href="/">[Main]</a>
@@ -474,27 +19,32 @@
         </div>
 
         
-        
-        
-        
-        
-        
-        <pre class="ascii-frame">+------------------------------------------------------------------+
-|                                                                  |
-|               <span class="glitch-heading">ACHILLA :: HITB GSEC 2017 - BABYQEMU</span>               |
-|                                                                  |
-|  LOGGED: 2026-10-10                                              |
-|                                                                  |
-+------------------------------------------------------------------+</pre>
-
-        
-        
-        <div class="post-tags">
-            <span class="tag">[x86-64]</span><span class="tag">[oob]</span><span class="tag">[qemu]</span><span class="tag">[vm-escape]</span>
+        <div class="ascii-frame">
+            <div class="frame-title">HITB GSEC 2017 - BABYQEMU</div>
+            <div class="frame-rule">====================</div>
         </div>
         
+        
+        <div class="frame-meta">
+            
+            
+            <div>2026-10-10 <span class="category">[PWN]</span> <span class="tag">[x86-64]</span> <span class="tag">[oob]</span> <span class="tag">[qemu]</span> <span class="tag">[vm-escape]</span></div>
+            
+        </div>
+        
+
+        
         <div class="prose">
-            <h2 id="hitb-gsec---pwn---babyqemu">HITB GSEC - pwn - babyqemu</h2>
+            <pre class="article-toc">
+    ~ HITB GSEC 2017 - babyqemu ~
+
+    <span class="toc-rule">--[ Table of contents</span>
+      <span class="toc-num">1</span> - <a href="#the-challenges-pci-device">The challenge’s pci device</a>
+      <span class="toc-num">2</span> - <a href="#the-missing-bounds-check">The missing bounds check</a>
+      <span class="toc-num">3</span> - <a href="#setting-up-communication-with-the-hitb-device">Setting up communication with the hitb device</a>
+      <span class="toc-num">4</span> - <a href="#gaining-the-base-address">Gaining the base address</a>
+    <span class="toc-rule">~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~</span>
+</pre>
 
 <p>This is an introductory guest to host escape challenge on the qemu platform</p>
 
@@ -507,7 +57,7 @@ in linux, each pci device’s mmio regios is exposed as a file, for example:
 
 <p>a guest userspace program can mmap this file and get a pointer directly into the device’s mmio range, no root privileges are required, this is how we and the exploit can interact with the device</p>
 
-<h3 id="the-challenges-pci-device">the challenge’s pci device</h3>
+<h3 id="the-challenges-pci-device">The challenge’s pci device</h3>
 
 <p>our custom pci device is called ‘hitb’, by reversing the qemu binary using ida
 we can find the device’s state struct</p>
@@ -570,7 +120,7 @@ we can find the device’s state struct</p>
 
 <p>enc is a pointer to ‘hitb_enc()’ which is a function related to our pci device is sitting in the struct right after the dma_buf[4096] buffer</p>
 
-<h3 id="the-vulnerability">the vulnerability</h3>
+<h3 id="the-missing-bounds-check">The missing bounds check</h3>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>void hitb_dma_timer(void *opaque) {
     HitbState *s = opaque;
@@ -595,6 +145,7 @@ we can find the device’s state struct</p>
 is added to the buffer pointer with no bounds check
 dma_buf is 4096 bytes (offset 0x0 to 0xfff). The enc function pointer sits immediately after it at offset 0x1000, writing a dma transfer with dst = 0x1000 goes one byte past the end of the buffer and lands directly on enc. Reading with src = 0x1000 leaks enc’s current value with is the a address <code class="language-plaintext highlighter-rouge">hitb_enc()</code> by default</p>
 
+<h3 id="setting-up-communication-with-the-hitb-device">Setting up communication with the hitb device</h3>
 <p>before doing anything with this, we need to set up our communication with the device:</p>
 
 <ul>
@@ -635,7 +186,7 @@ mlock(dmabuf, 0x1000);
 dmabuf_phys_addr = virt2phys_mem(dmabuf);
 </code></pre></div></div>
 
-<h3 id="exploitation">exploitation</h3>
+<h3 id="gaining-the-base-address">Gaining the base address</h3>
 
 <p>a dma read copies from dma_buf[src] to guest ram at physical address dst, we set src = 0x1000 to read exactly what resides in the enc ptr (the hitb_enc() address)</p>
 
@@ -708,6 +259,8 @@ FLAG{local_flag}
 </code></pre></div></div>
 
 <p>here’s the full exploit:</p>
+
+<p>~~~ exploit.c ~~~</p>
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #include &lt;stdint.h&gt;
@@ -836,6 +389,7 @@ int main() {
 
     <div class="footer">
         <a href="#top">[EOF / BACK TO TOP]</a>
+        <span>[heavily inspired by tmp0ut, un1fuzz]</span>
     </div>
 </body>
 </html>

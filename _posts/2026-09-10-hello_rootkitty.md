@@ -8,11 +8,23 @@ description: "my solution for the hello_rootkitty pwn challenge from fcsc 2020, 
 notable: true
 ---
 
-## FCSC 2020 - pwn - hello rootkitty - medium
+<pre class="article-toc">
+    ~ {{ page.title }} ~
 
-#### A machine has been infected with the rootkit Hello Rootkitty, which prevents certain files from being read. Your mission is to help the victim recover the content of the affected files. Once you are connected to SSH (credentials: ctf:ctf), run ./wrapper to start the challenge.
+    <span class="toc-rule">--[ Table of contents</span>
+      <span class="toc-num">1</span> - <a href="#the-rootkit">The rootkit</a>
+      <span class="toc-num">1.1</span> - <a href="#getdents64">getdents64()</a>
+      <span class="toc-num">1.2</span> - <a href="#lstat">lstat()</a>
+      <span class="toc-num">1.3</span> - <a href="#cleanup_module">cleanup_module()</a>
+      <span class="toc-num">2</span> - <a href="#the-strcpy-mistake">The strcpy() mistake</a>
+      <span class="toc-num">3</span> - <a href="#constructing-the-rop-chain">Constructing the ROP chain</a>
+    <span class="toc-rule">~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~</span>
+</pre>
 
-In this challenge we are provided with a linux kernel module named `ecsc.ko` which is rootkit. We are also given a host machine we can connect through ssh containing a vm which runs the kernel module, a shared folder between the vm and the host exists.
+In this challenge we are provided with a linux kernel module named `ecsc.ko` which is a rootkit. We are also given a host machine we can connect through ssh containing a vm which runs the kernel module, a shared folder between the vm and the host exists.
+
+### The rootkit
+
 By reverse engineering the provided module we come across these functions: 
 
 - ecsc_start (init_module)
@@ -53,7 +65,8 @@ __int64 init_module()
   return 0;
 }
 ```
-### what does getdents64 do?
+#### getdents64()
+
 getdents64 is the syscall that shows us the files/folders/symlinks etc when we type `ls`, `find` or when we use a graphical file explorer to see what is in our current directory, the rootkit replaces it with `ecsc_sys_getdents64` which looks for the flag file which starts with `ecsc_flag_` and masks the rest of the file name with X's, example:
 ```
 ecsc_flag_cf785ee0b5944f93dd09bf1b1b2c6da7fadada8e4d325a804d1dde2116676126
@@ -83,24 +96,27 @@ drwxr-xr-x    3 root     root             0 Jul 10 16:12 var
 ```
 
 
-### What does lstat do?
-It is responsible for handing us over file metadata when we request it (usually through `ls -la`), it retrieves that metadata through the `stat` struct. The rootkit modified this metadata through `ecsc_sys_lstat` to prevent the cheesing of the challenge through tricks like `cat ecsc_flag_*` 
+#### lstat()
+lstat is responsible for handing us over file metadata when we request it (usually through `ls -la`), it retrieves that metadata through the `stat` struct. The rootkit modified this metadata through `ecsc_sys_lstat` to prevent the cheesing of the challenge through tricks like `cat ecsc_flag_*` 
 
-## The vulnerability
+#### cleanup_module()
+
+Inside the kernel module there is also a cleanup function named `cleanup_module` where every syscall that got hijacked is restored back to the original and the `cr0` register write protection flag is turned on again, this is the key to revealing the flag file name
+
+### The strcpy() mistake
+
 Inside the `ecsc_sys_getdents64` function strcpy is used to copy our file name into a buffer, we can control the file name by making a secondary, dummy flag file which starts with 'ecsc_flag_' and there is no bounds check on how big the file name can be:
 ```
 strcpy(dest, (const char *)(a2 + 19));
 ```
 here the second argument is the file name in the directory and the first argument is the destination buffer, just like that we can get `RIP` control by creating a file with a large file name which starts with `ecsc_flag_` and return wherever we want. But what can we do with this?
 
-Inside the kernel module there is also a cleanup function named `cleanup_module` where every syscall that got hijacked is restored back to the original and the `cr0` register write protection flag is turned on again, this is the key to revealing the flag file name
-
-## Exploitation
+### Constructing the ROP chain
 We start by looking into `/proc/kallsyms` to peek at the addresses of `cleanup_module` and `sys_exit` so we can return to the cleanup module and then sys_exit to kill the current process so we dont crash, *note that KASLR is on for this challenge so we need to dynamically parse the addresses*, through testing we conclude that the offset to `RIP` is 102
 
 We construct the solve script in C *(python is not installed in the vm)* which dynamically searches for `cleanup_module` and `sys_exit` addresses, builds the malicious file (file name payload) and executes it
 
-`solve.c`
+~~~ solve.c ~~~
 ```
 #include <stdio.h>
 #include <stdlib.h>

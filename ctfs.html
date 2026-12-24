@@ -11,10 +11,7 @@ permalink: /ctfs/
     <li>
         <a href="{{ post.url | relative_url }}">[ {{ post.title }}.md ]</a>
         {% assign cat_parts = post.category | split: " - " %}
-        <div class="post-meta">{{ post.date | date: "%Y-%m-%d" }} [{{ cat_parts | first | upcase }}]{% if cat_parts.size > 1 %} <span class="difficulty">[{{ cat_parts | last | upcase }}]</span>{% endif %}</div>
-        {% if post.tags and post.tags.size > 0 %}
-        <div class="post-tags-inline">{% for tag in post.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}</div>
-        {% endif %}
+        <div class="post-meta">{{ post.date | date: "%Y-%m-%d" }} <span class="category">[{{ cat_parts | first | upcase }}]</span>{% if cat_parts.size > 1 %} <span class="difficulty">[{{ cat_parts | last | upcase }}]</span>{% endif %}{% if post.tags and post.tags.size > 0 %}{% for tag in post.tags %} <span class="tag">[{{ tag }}]</span>{% endfor %}{% endif %}</div>
     </li>
     {% endfor %}
 </ul>

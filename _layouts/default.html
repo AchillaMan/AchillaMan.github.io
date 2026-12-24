@@ -1,3 +1,4 @@
+<!-- heavily inspired by tmp0ut, un1fuzz -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,30 +10,6 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body id="top">
-    <div class="scanlines" aria-hidden="true"></div>
-    <div class="wisp wisp-left" aria-hidden="true">
-        {% for i in (1..28) %}
-        {% assign x = i | times: 37 | modulo: 92 | plus: 4 %}
-        {% assign near = x | times: 28 | divided_by: 100 %}
-        {% assign delay = i | times: 11 | modulo: 17 %}
-        {% assign dur = i | times: 3 | modulo: 7 | plus: 11 %}
-        {% assign parity = i | modulo: 2 %}
-        {% if parity == 0 %}{% assign pos = near | plus: 65 %}{% else %}{% assign pos = x %}{% endif %}
-        <span class="wisp-star" style="left: {{ pos }}%; animation-delay: -{{ delay }}s; animation-duration: {{ dur }}s;">{% cycle "·", "*", "+", "·" %}</span>
-        {% endfor %}
-    </div>
-    <div class="wisp wisp-right" aria-hidden="true">
-        {% for i in (1..28) %}
-        {% assign x = i | times: 37 | modulo: 92 | plus: 4 %}
-        {% assign near = x | times: 28 | divided_by: 100 %}
-        {% assign delay = i | times: 9 | modulo: 19 %}
-        {% assign dur = i | times: 5 | modulo: 8 | plus: 10 %}
-        {% assign parity = i | modulo: 2 %}
-        {% if parity == 0 %}{% assign pos = near | plus: 4 %}{% else %}{% assign pos = x %}{% endif %}
-        <span class="wisp-star" style="left: {{ pos }}%; animation-delay: -{{ delay }}s; animation-duration: {{ dur }}s;">{% cycle "·", "*", "+", "·" %}</span>
-        {% endfor %}
-    </div>
-
     <div class="terminal">
         <div class="nav">
             <a href="{{ '/' | relative_url }}">[Main]</a>
@@ -41,30 +18,22 @@
             <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">[Github]</a>
         </div>
 
-        {% assign pad = "                                                                  " %}
-        {% if page.url == "/" %}{% assign title_text = "ACHILLA :: MAIN" %}{% else %}{% capture page_heading %}ACHILLA :: {{ page.title }}{% endcapture %}{% assign title_text = page_heading | upcase %}{% endif %}
-        {% assign title_left = 66 | minus: title_text.size | divided_by: 2 %}
-        {% assign title_right = 66 | minus: title_left | minus: title_text.size %}
-        {% capture desc_block %}{% if page.description %}{% assign words = page.description | split: " " %}{% assign line = "  " %}{% for word in words %}{% assign candidate = line | append: word %}{% if candidate.size > 63 %}|{{ line | append: pad | slice: 0, 66 }}|
-{% assign line = "  " | append: word | append: " " %}{% else %}{% assign line = candidate | append: " " %}{% endif %}{% endfor %}|{{ line | rstrip | append: pad | slice: 0, 66 }}|
-|                                                                  |
-{% endif %}{% endcapture %}
-        {% capture date_block %}{% if page.date %}{% assign d = page.date | date: "%Y-%m-%d" %}{% assign line = "  LOGGED: " | append: d %}|{{ line | append: pad | slice: 0, 66 }}|
-{% endif %}{% endcapture %}
-        {% capture frame %}+------------------------------------------------------------------+
-|                                                                  |
-|{{ pad | slice: 0, title_left }}<span class="glitch-heading">{{ title_text }}</span>{{ pad | slice: 0, title_right }}|
-{% if page.url == "/" %}|                                                                  |
-{% else %}|                                                                  |
-{{ desc_block }}{{ date_block }}{% if page.description or page.date %}|                                                                  |
-{% endif %}{% endif %}+------------------------------------------------------------------+{% endcapture %}<pre class="ascii-frame">{{ frame }}</pre>
-
-        {% if page.collection == "posts" or page.collection == "research" %}
-        {% if page.tags and page.tags.size > 0 %}
-        <div class="post-tags">
-            {% for tag in page.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
+        {% if page.url == "/" %}{% assign title_text = "MAIN" %}{% else %}{% assign title_text = page.title | upcase %}{% endif %}
+        <div class="ascii-frame">
+            <div class="frame-title">{{ title_text }}</div>
+            <div class="frame-rule">====================</div>
+        </div>
+        {% assign cat_parts = page.category | split: " - " %}
+        {% if page.description or page.date or page.category or page.tags %}
+        <div class="frame-meta">
+            {% if page.description %}<div>{{ page.description }}</div>{% endif %}
+            {% if page.date or page.category or page.tags %}
+            <div>{% if page.date %}{{ page.date | date: "%Y-%m-%d" }} {% endif %}{% if cat_parts.size > 0 %}<span class="category">[{{ cat_parts | first | upcase }}]</span>{% endif %}{% if cat_parts.size > 1 %} <span class="difficulty">[{{ cat_parts | last | upcase }}]</span>{% endif %}{% if page.tags and page.tags.size > 0 %}{% for tag in page.tags %} <span class="tag">[{{ tag }}]</span>{% endfor %}{% endif %}</div>
+            {% endif %}
         </div>
         {% endif %}
+
+        {% if page.collection == "posts" or page.collection == "research" %}
         <div class="prose">
             {{ content }}
         </div>
@@ -77,6 +46,7 @@
 
     <div class="footer">
         <a href="#top">[EOF / BACK TO TOP]</a>
+        <span>[heavily inspired by tmp0ut, un1fuzz]</span>
     </div>
 </body>
 </html>

@@ -7,14 +7,27 @@ date: 2026-12-01
 notable: true
 ---
 
-Something's wrong with the brontosaurus powering Fred's car. The Dino Control Unit (DCU) is acting up, and the mechanics at the Bedrock Motor Pool can't figure it out. Can you find the reset code for the DCU and help Fred get back on the road?
+<pre class="article-toc">
+    ~ {{ page.title }} ~
 
-### FUNCTIONALITY
+    <span class="toc-rule">--[ Table of contents</span>
+      <span class="toc-num">1</span> - <a href="#the-ecu">The ECU</a>
+      <span class="toc-num">2</span> - <a href="#communicating-via-can-frames">Communicating via CAN frames</a>
+      <span class="toc-num">3</span> - <a href="#the-uaf-vulnerability">The UAF vulnerability</a>
+      <span class="toc-num">4</span> - <a href="#the-exploit-path">The exploit path</a>
+      <span class="toc-num">5</span> - <a href="#debugging-through-gdb">Debugging through gdb</a>
+    <span class="toc-rule">~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~</span>
+</pre>
+
+### The ECU 
 
 This is an automotive challenge including the source code for an ECU (Electronic Control Unit), we compile and run the binary which is used for debugging and it opens a tcp port for us to connect where we actually interact with the challenge
 Our goal is to call reset_code() which in turn gives us the flag, only NX is enabled
 The server accepts only CAN ids 0x7df (broadcast request) and 0x7e0 (physical request), and answers on 0x7e8.
 data[0] is the ISO-TP single-frame PCI byte: its low nibble is the UDS payload length. The server passes data[1:1+len] to process_uds_request, so the maximum UDS payload is 7 bytes, which means that 8+ byte writes are achieved used multiple payloads 
+
+### Communicating via CAN frames
+
 We communicate with the ECU by sending CAN frames defined in the challenge source code:
 
 ```
@@ -107,7 +120,7 @@ did_record_t (80 bytes):
 
 handle_request_download() allocates a dtc_entry struct (80 bytes) on the heap which will end up in the tcache when freed:
 
-### THE VULNERABILITY
+### The UAF vulnerability
 
 handle_clear_dtc() frees DTC entries but does not clear dtc_table[], does not null the pointers, and does not decrement dtc_count
 ```
@@ -124,7 +137,7 @@ entry->report_fn(entry);
 If we can reclaim the freed chunk and write a chosen function pointer at report_fn (offset 8), we can hijack control flow. Because reset_code() has the same signature:
 `void reset_code(dtc_entry_t *)` we can point report_fn at it
 
-### EXPLOITATION
+### The exploit path
 
 So this is what we work with:
 1. UAF: create a DTC, free it, then allocate another 80 byte object, it lands at the same address.
@@ -151,6 +164,8 @@ Our exact requests to the ECU are as follows:
 5) (0x31 0x03 0xff 0x01) * 4 -> send the 12 byte buffer in 3 byte chunks
 6) 0x19 0x02 0xff -> read DTCs with mask 0xff and trigger report_fn
 ```
+
+### Debugging through gdb
 
 allocation of a dtc entry (report_fn -> default_dtc_report() by default):
 ```
@@ -293,6 +308,8 @@ All tcachebins are empty
 ```
 
 full exploit:
+
+~~~ solve.py ~~~
 ```
 #!/usr/bin/env python3
 from pwn import *

@@ -7,7 +7,7 @@ date: 2026-07-06
 archive_only: true
 ---
 
-this challenge gives us a simple bof, however by using checksec we can see that all mitigations are disabled, its also worth noting that it is a mips big endian binary, so we write 
+This challenge gives us a simple bof, however by using checksec we can see that all mitigations are disabled, its also worth noting that it is a mips big endian binary, so we write 
 execve('/bin/sh', 0, 0) shellcode on the stack and overwrite the return address to point back to it, which results in a shell:
 
 

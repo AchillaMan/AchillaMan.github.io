@@ -6,7 +6,17 @@ tags: [x86-64, python, jail]
 archive_only: true
 ---
 
-## FCSC 2020 - pwn - why not a sandbox? - medium
+<pre class="article-toc">
+    ~ {{ page.title }} ~
+
+    <span class="toc-rule">--[ Table of contents</span>
+      <span class="toc-num">1</span> - <a href="#audit-hooks-and-audit-events">Audit hooks and Audit events</a>
+      <span class="toc-num">2</span> - <a href="#smuggling-disallowed-libraries">Smuggling disallowed libraries</a>
+      <span class="toc-num">3</span> - <a href="#reading-procselfmaps">Reading /proc/self/maps</a>
+      <span class="toc-num">4</span> - <a href="#retrieving-the-flag">Retrieving the flag</a>
+    <span class="toc-rule">~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~</span>
+</pre>
+
 
 Source code is not provided in this challenge, but we can quickly tell that we are dealing with a python shell sandbox
 
@@ -17,7 +27,9 @@ Python 3.8.2 (default, Apr  1 2020, 15:52:55)
 >>>
 ```
 
-standard imports and allowed functoons are heavily restricted in this challenge using audit hooks:
+### Audit hooks and Audit events
+
+Standard imports and allowed functions are heavily restricted in this challenge using audit hooks:
 
 ```
 >>> import os
@@ -37,14 +49,16 @@ Exception: Action interdite
 >>>
 ```
 
-audit events are broadcasted by the interpreter when a high impact command is about to be executed
+Audit events are broadcasted by the interpreter when a high impact command is about to be executed
 
-audit hooks are custom functions that listen for audit events
+Audit hooks are custom functions that listen for audit events
 and depending on what the author wants to do, raise exceptions
 
-audit hooks are embedded in the CPython library that can intercept the commands before they are executed
+Audit hooks are embedded in the CPython library that can intercept the commands before they are executed
 
-after extensive research i found a way to bypass traditional imports and smuggle any library i wanted (ctypes was not blocked)
+### Smuggling disallowed libraries
+
+After some searching i found a way to bypass traditional imports and smuggle any library i wanted (ctypes was not blocked)
 
 ```
 >>> _import = __loader__.load_module
@@ -53,7 +67,9 @@ after extensive research i found a way to bypass traditional imports and smuggle
 >>> import ctypes
 ```
 
-the codecs library of python has an open function which was apparently not blacklisted so we used it to read /proc/self/maps to leak the current process' binary names and address space
+### Reading /proc/self/maps
+
+The codecs library of python has an open function which was apparently not blacklisted so we used it to read /proc/self/maps to leak the current process' binary names and address space
 
 ```
 >>> print(codecs.open('/proc/self/maps', 'r').read())
@@ -130,14 +146,19 @@ the codecs library of python has an open function which was apparently not black
 >>>
 ```
 
-by looking at this we conclude that the main binary is called 'spython' and there is a custom dynamically linked library 'lib_flag.so'
+### Retrieving the flag
+
+By looking at this we conclude that the main binary is called 'spython' and there is a custom dynamically linked library 'lib_flag.so'
 
 ```
 libflag_dump = ctypes.string_at(, 40000)
 binascii.hexlify(libflag_dump)
 ```
 
-in that binary i find the print_flag function which includes the hard coded flag xored with 0x83, doing the same xor operation again reverses the initial xor giving us the flag:
+In that binary i find the print_flag function which includes the hard coded flag xored with 0x83, doing the same xor operation again reverses the initial xor giving us the flag:
+
+
+~~~ solve.py ~~~
 
 ```
 __int64 print_flag()

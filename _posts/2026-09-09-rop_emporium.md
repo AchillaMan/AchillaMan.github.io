@@ -8,8 +8,20 @@ description: "my solutions for the challenges of the ROP emporium series"
 notable: true
 ---
 
-* TOC
-{:toc}
+<pre class="article-toc">
+    ~ {{ page.title }} ~
+
+    <span class="toc-rule">--[ Table of contents</span>
+      <span class="toc-num">1</span> - <a href="#ret2win">ret2win</a>
+      <span class="toc-num">2</span> - <a href="#split">split</a>
+      <span class="toc-num">3</span> - <a href="#callme">callme</a>
+      <span class="toc-num">4</span> - <a href="#write4">write4</a>
+      <span class="toc-num">5</span> - <a href="#badchars">badchars</a>
+      <span class="toc-num">6</span> - <a href="#fluff">fluff</a>
+      <span class="toc-num">7</span> - <a href="#pivot">pivot</a>
+      <span class="toc-num">8</span> - <a href="#ret2csu">ret2csu</a>
+    <span class="toc-rule">~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~.~</span>
+</pre>
 
 ## ret2win
 basic ret2win challenge, no mitigations
