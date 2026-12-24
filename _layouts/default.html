@@ -3,192 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name | default: "Achilles" }}</title>
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name | default: site.title }}</title>
     {% assign meta_description = page.description | default: page.excerpt %}
     <meta name="description" content="{{ meta_description | strip_html | strip_newlines | truncate: 160 | default: site.description }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <script>
-        (function () {
-            var theme = localStorage.getItem('theme') || 'night';
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
 </head>
 <body id="top">
-{% capture corner_art %}
-<pre class="ascii-corner-art">
-⠀⠀⠀⠀⠀⠀⠀⠀⣠⠴⠶⣄⡢⡀⠀⠀⠀⠀⠀⠀⢀⣤⣶⣶⣤⡀⠀⢀⡴⣊⣭⣽⣦⣤⣄⡀⠠⣄⠀⠀⠀⠀⢠⣴⣶⣶⣄⠀⣀⢔⣒⣓⣐⠒⠂⢄⡠⡀⠀⠀⠀⠀⢀⣀⡀
-⠀⠀⠀⠀⠀⠀⠀⠸⢯⠀⠀⠈⢿⣎⠳⣄⠀⠀⠀⠀⠘⠿⠗⠘⣿⣿⢤⣫⣾⠟⠉⠀⠈⠉⠻⣿⣦⡈⢧⡀⠀⠀⠀⠉⢉⣿⣿⠀⢰⠟⠉⣽⣿⠇⠀⠀⠈⢮⠰⢄⡀⠀⠈⠁⡿
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⡔⡄⠀⠘⣿⡄⠈⠳⢤⣀⠀⠀⠀⣠⣾⣿⠏⣢⢿⠗⠋⠐⢦⢰⣿⣆⣼⣿⠇⠣⡙⠶⢤⣤⣤⣾⠟⠁⠀⠀⠀⠀⠀⠀⠀⡤⠄⠀⢸⠀⠀⠈⠑⠒⠉⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⢻⡄⠀⣿⡇⠐⡄⠀⠈⠉⠛⠛⣛⣉⡀⠀⠀⠀⠀⠘⠧⠊⠀⠉⠉⠉⠁⠀⠀⠑⢄⠀⠀⠀⠛⢙⡆⠀⠀⠀⠀⠀⠀⠀⠑⠤⠔⠋⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⣀⡀⠀⠀⢸⠘⣷⠀⣿⡇⠀⠈⠢⡀⠀⠀⠀⠉⠀⣹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⠢⠤⠔⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⢾⠁⠚⠀⢀⡎⠀⣿⡄⣿⡅⠀⠀⠐⢌⠐⠠⠤⠤⠚⠁⠀⠀⠀⣀⣠⣤⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⣀⣀⣈⡒⠤⠔⠊⠀⠀⣿⢀⣿⡇⡄⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⢠⣾⡿⠟⠛⠛⠿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⣠⣾⠟⠛⢿⣿⡆⠀⠀⠀⢰⡟⢨⣿⢰⠀⠀⠀⠀⠀⠀⠱⡀⠀⠀⠀⣾⣿⡁⠀⠀⠀⠀⠈⢻⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⣿⣿⠀⠀⠘⠛⠁⠀⠀⢠⡿⠁⠈⣿⣷⡀⠀⠀⠀⠀⢀⣀⣈⢆⠀⠀⠈⠻⠷⠶⠄⠀⠀⠀⠀⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠘⣿⣦⡀⠀⠀⠀⣀⡴⠟⢠⡄⠀⢿⣟⣇⠀⠀⠀⠀⠻⠇⠈⣧⠳⡀⠀⠀⠀⠀⠀⠀⠀⣀⡤⢼⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠈⠙⠛⠓⠒⠋⠉⠀⠀⡼⠀⠱⡘⢿⡜⢦⠀⠀⠀⠀⠀⢀⡿⠀⠱⡀⠀⠀⠀⠀⢠⠞⠁⠀⣼⣿⡿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⠀⠀⠹⡌⢻⣆⠙⠢⠄⡤⠴⠋⠁⠀⠀⠹⡄⠀⠀⠀⣾⠀⠀⣰⣿⢿⡗⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣠⡾⠋⠀⡤⠤⡄⠀⢹⠀⠙⠷⣤⡀⠀⠀⠀⠀⠀⠀⠀⢳⠀⠀⠀⠸⣠⣼⡿⠋⠀⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⢠⡾⠋⠀⠀⠘⣇⠀⠁⣠⠟⠀⠀⠀⠈⠙⠳⢦⣄⣀⣀⠀⠀⣈⣆⣤⡴⣾⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢠⡿⠁⠀⠀⠀⠀⠀⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⣾⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⣠⣴⣦⣤⣀⠀⠀⠀⠀⠀⢀⡀⢀⡀⠀⠀⠀⠀⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⣿⣾⠀⠀⠀⢀⢀⡿⠟⠀⠹⣿⣇⠀⠀⠀⣰⠁⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠘⣿⡣⡀⠀⠘⠀⡽⠀⠀⢀⣿⡟⠀⠀⠀⠳⡀⠀⠀⠀⠀⠀⡰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠈⠻⣮⣍⡀⠉⠀⢀⣠⡾⠟⠀⠀⠀⠀⠀⠁⠢⠤⠤⠔⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠪⣍⣉⠉⠉⣡⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢤⣱⠙⢷⡒⠀⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣠⣴⡶⠄⠀⢿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠰⣿⡇⠀⠀⠀⣾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠙⠿⠦⠤⢞⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⡜⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠘⡃⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠱⢄⣀⡸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="wisp wisp-left" aria-hidden="true">
+        {% for i in (1..28) %}
+        {% assign x = i | times: 37 | modulo: 92 | plus: 4 %}
+        {% assign near = x | times: 28 | divided_by: 100 %}
+        {% assign delay = i | times: 11 | modulo: 17 %}
+        {% assign dur = i | times: 3 | modulo: 7 | plus: 11 %}
+        {% assign parity = i | modulo: 2 %}
+        {% if parity == 0 %}{% assign pos = near | plus: 65 %}{% else %}{% assign pos = x %}{% endif %}
+        <span class="wisp-star" style="left: {{ pos }}%; animation-delay: -{{ delay }}s; animation-duration: {{ dur }}s;">{% cycle "·", "*", "+", "·" %}</span>
+        {% endfor %}
+    </div>
+    <div class="wisp wisp-right" aria-hidden="true">
+        {% for i in (1..28) %}
+        {% assign x = i | times: 37 | modulo: 92 | plus: 4 %}
+        {% assign near = x | times: 28 | divided_by: 100 %}
+        {% assign delay = i | times: 9 | modulo: 19 %}
+        {% assign dur = i | times: 5 | modulo: 8 | plus: 10 %}
+        {% assign parity = i | modulo: 2 %}
+        {% if parity == 0 %}{% assign pos = near | plus: 4 %}{% else %}{% assign pos = x %}{% endif %}
+        <span class="wisp-star" style="left: {{ pos }}%; animation-delay: -{{ delay }}s; animation-duration: {{ dur }}s;">{% cycle "·", "*", "+", "·" %}</span>
+        {% endfor %}
+    </div>
 
-</pre>
-{% endcapture %}
-    <div class="corner-art corner-art-tl" aria-hidden="true">{{ corner_art }}</div>
-    <div class="corner-art corner-art-tr" aria-hidden="true">{{ corner_art }}</div>
-    <div class="corner-art corner-art-br" aria-hidden="true">{{ corner_art }}</div>
-    <div class="corner-art corner-art-bl" aria-hidden="true">{{ corner_art }}</div>
-    <div class="page-frame">
-                    <div class="site-shell" id="site-shell">
-
-        <header class="masthead">
-            <div class="masthead-inner">
-                <div class="masthead-top">
-                    <div>
-                        <div class="site-banner">=:[ ACHILLAMAN.GITHUB.IO ]:=</div>
-                        <div class="site-subbanner">PWN / REVERSE ENGINEERING / RESEARCH / NOTES</div>
-                    </div>
-                    <div class="masthead-controls">
-                        <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true" type="button">[ NAV ]</button>
-                        <label class="theme-picker" for="theme-select">
-                            <span class="theme-picker-label">THEME</span>
-                            <select class="theme-select" id="theme-select" aria-label="Theme">
-                                <option value="night">NIGHT</option>
-                                <option value="dark">DARK</option>
-                                <option value="white">WHITE</option>
-                            </select>
-                        </label>
-                    </div>
-                </div>
-                <div class="masthead-rule">--------------------------------------------------------------------------------</div>
-            </div>
-        </header>
-
-        <div class="layout">
-<aside class="sidebar" id="sidebar" aria-label="Site navigation">
-                <div class="sidebar-block">
-                    <div class="sidebar-title">.:: NAVIGATION ::.</div>
-                    <nav class="site-nav" aria-label="Primary">
-                        <ul class="nav-list">
-                            {% for ch in site.data.sidebar %}
-                            {% unless ch.hidden %}
-                            <li class="nav-group">
-                                <a href="{{ ch.url | relative_url }}" class="nav-link nav-link-primary {% if page.url == ch.url %}active{% endif %}">[{{ forloop.index }}] {{ ch.title }}</a>
-                                {% if ch.children %}
-                                <ul class="nav-sublist">
-                                    {% for sub in ch.children %}
-                                    <li class="nav-item">
-                                        <a href="{{ sub.url | relative_url }}" class="nav-link {% if page.url == sub.url %}active{% endif %}">+ {{ sub.title }}</a>
-                                        {% if sub.children %}
-                                        <ul class="nav-sublist nav-sublist-deep">
-                                            {% for leaf in sub.children %}
-                                            <li class="nav-item">
-                                                <a href="{{ leaf.url | relative_url }}" class="nav-link nav-link-leaf {% if page.url == leaf.url %}active{% endif %}">- {{ leaf.title }}</a>
-                                            </li>
-                                            {% endfor %}
-                                        </ul>
-                                        {% endif %}
-                                    </li>
-                                    {% endfor %}
-                                </ul>
-                                {% endif %}
-                            </li>
-                            {% endunless %}
-                            {% endfor %}
-                        </ul>
-                    </nav>
-                </div>
-
-<div class="sidebar-block">
-                    <div class="sidebar-title">.:: CONTACT ::.</div>
-                    <div class="sidebar-text">
-                        <div>github: <a class="sidebar-foot-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">AchillaMan</a></div>
-                        <div>discord: achillaman</div>
-                    </div>
-                </div>
-            </aside>
-
-            <main class="page-content">
-                <div class="page-inner">
-                    {% if page.collection == "posts" or page.collection == "research" %}
-                    <header class="post-header">
-                        <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-                        <div class="post-kicker">
-                            <span>Category: {% if page.collection == "research" %}research{% elsif page.category %}{{ page.category }}{% else %}post{% endif %}</span>
-                            {% if page.date %}<span>Date: {{ page.date | date: "%Y-%m-%d" }}</span>{% endif %}
-                        </div>
-                        <h1 class="post-title">{{ page.title }}</h1>
-                        {% if page.collection == "posts" and page.tags and page.tags.size > 0 %}
-                        <div class="tags post-tags">
-                            {% for tag in page.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
-                        </div>
-                        {% endif %}
-                        <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-                    </header>
-                    {% endif %}
-
-                    <article class="prose">
-                        {{ content }}
-                    </article>
-
-                    <footer class="page-footer">
-                        <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-                        <div class="page-footer-row">
-                            <span>EOF</span>
-                            <a href="#top" class="page-footer-link" id="back-to-top">[ top ]</a>
-                        </div>
-                    </footer>
-                </div>
-            </main>
+    <div class="terminal">
+        <div class="nav">
+            <a href="{{ '/' | relative_url }}">[Main]</a>
+            <a href="{{ '/research/' | relative_url }}">[Research]</a>
+            <a href="{{ '/ctfs/' | relative_url }}">[CTFs]</a>
+            <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">[Github]</a>
         </div>
+
+        {% assign pad = "                                                                  " %}
+        {% if page.url == "/" %}{% assign title_text = "ACHILLA :: MAIN" %}{% else %}{% capture page_heading %}ACHILLA :: {{ page.title }}{% endcapture %}{% assign title_text = page_heading | upcase %}{% endif %}
+        {% assign title_left = 66 | minus: title_text.size | divided_by: 2 %}
+        {% assign title_right = 66 | minus: title_left | minus: title_text.size %}
+        {% capture desc_block %}{% if page.description %}{% assign words = page.description | split: " " %}{% assign line = "  " %}{% for word in words %}{% assign candidate = line | append: word %}{% if candidate.size > 63 %}|{{ line | append: pad | slice: 0, 66 }}|
+{% assign line = "  " | append: word | append: " " %}{% else %}{% assign line = candidate | append: " " %}{% endif %}{% endfor %}|{{ line | rstrip | append: pad | slice: 0, 66 }}|
+|                                                                  |
+{% endif %}{% endcapture %}
+        {% capture date_block %}{% if page.date %}{% assign d = page.date | date: "%Y-%m-%d" %}{% assign line = "  LOGGED: " | append: d %}|{{ line | append: pad | slice: 0, 66 }}|
+{% endif %}{% endcapture %}
+        {% capture frame %}+------------------------------------------------------------------+
+|                                                                  |
+|{{ pad | slice: 0, title_left }}<span class="glitch-heading">{{ title_text }}</span>{{ pad | slice: 0, title_right }}|
+{% if page.url == "/" %}|                                                                  |
+{% else %}|                                                                  |
+{{ desc_block }}{{ date_block }}{% if page.description or page.date %}|                                                                  |
+{% endif %}{% endif %}+------------------------------------------------------------------+{% endcapture %}<pre class="ascii-frame">{{ frame }}</pre>
+
+        {% if page.collection == "posts" or page.collection == "research" %}
+        {% if page.tags and page.tags.size > 0 %}
+        <div class="post-tags">
+            {% for tag in page.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
+        </div>
+        {% endif %}
+        <div class="prose">
+            {{ content }}
+        </div>
+        {% else %}
+        <div class="index-body">
+            {{ content }}
+        </div>
+        {% endif %}
     </div>
+
+    <div class="footer">
+        <a href="#top">[EOF / BACK TO TOP]</a>
     </div>
-
-    <script>
-        (function () {
-            var shell = document.getElementById('site-shell');
-            var btn = document.getElementById('sidebar-toggle');
-            if (shell && btn) {
-                btn.addEventListener('click', function () {
-                    var collapsed = shell.classList.toggle('sidebar-collapsed');
-                    btn.setAttribute('aria-expanded', String(!collapsed));
-                });
-            }
-
-            var select = document.getElementById('theme-select');
-            if (select) {
-                select.value = document.documentElement.getAttribute('data-theme') || 'night';
-                select.addEventListener('change', function () {
-                    document.documentElement.setAttribute('data-theme', select.value);
-                    localStorage.setItem('theme', select.value);
-                });
-            }
-
-            var topLink = document.getElementById('back-to-top');
-            if (topLink) {
-                topLink.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    window.scrollTo(0, 0);
-                });
-            }
-
-        })();
-    </script>
 </body>
 </html>

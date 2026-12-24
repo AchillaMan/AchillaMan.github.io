@@ -1,59 +1,21 @@
 ---
 layout: default
-title: "index"
+title: "Index"
 ---
 
-<section class="home-hero">
-    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-    <h1 class="home-title">Achilles / <span class="home-name">achillaman</span></h1>
-    <p class="home-lead">
-        I am a 19 year old engineering student in Thessaloniki, Greece. I got into cybersecurity through the Greek CTF competition for high school students (PMDK), and it became a daily practice.
-    </p>
-    <p class="home-lead">
-        Main focus: binary exploitation and reverse engineering. This site contains writeups and research logs.
-    </p>
-    <div class="home-links">
-        <a class="pill-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">[github]</a>
-        <span class="pill-link pill-link-static">[discord: achillaman]</span>
-        <a class="pill-link" href="{{ '/writeups/' | relative_url }}">[writeups]</a>
-    </div>
-    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-</section>
+<div class="section-block">
+<p class="posts-label">[ whoami ]</p>
+<p>Achilles / achillaman.</p>
+<p>I am a 19 year old engineering student in Thessaloniki, Greece. I got into cybersecurity through the Greek CTF competition for high school students (PMDK), and it became a daily practice.</p>
+</div>
 
-<section class="home-section">
-    <div class="section-head">
-        <h2>--[ Latest Writeups ]--</h2>
-    </div>
-    <div class="post-list">
-        {% assign shown = 0 %}
-        {% assign notable_posts = site.posts | where_exp: "post", "post.notable == true" | sort: "date" | reverse %}
-        {% for post in notable_posts %}
-          {% if shown < 8 %}
-            <a class="post-row" href="{{ post.url | relative_url }}">
-                <span class="post-row-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-                <span class="post-row-main">
-                    <span class="post-row-title">{{ post.title }}</span>
-                    <span class="post-row-meta">{{ post.category | upcase }}</span>
-                </span>
-                <span class="post-row-tags">
-                    {% for tag in post.tags %}<span class="tag">[{{ tag }}]</span>{% endfor %}
-                </span>
-            </a>
-            {% assign shown = shown | plus: 1 %}
-          {% endif %}
-        {% endfor %}
-    </div>
-    <a class="section-link" href="{{ '/writeups/' | relative_url }}">view all writeups -&gt;</a>
-</section>
-
-<section class="home-section home-grid">
-    <div>
-        <div class="section-head">
-            <h2>--[ Contact ]--</h2>
-        </div>
-        <ul class="focus-list">
-            <li><span class="focus-key">github</span><a class="focus-val focus-link" href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">github.com/AchillaMan</a></li>
-            <li><span class="focus-key">discord</span><span class="focus-val">achillaman</span></li>
-        </ul>
-    </div>
-</section>
+<div class="section-block">
+<p class="posts-label">[ purpose ]</p>
+<p>Main focus: binary exploitation and reverse engineering. This site contains writeups and research logs.</p>
+<div class="index-links">
+    <a href="{{ '/research/' | relative_url }}">[research]</a>
+    <a href="{{ '/ctfs/' | relative_url }}">[ctfs]</a>
+    <a href="https://github.com/AchillaMan" target="_blank" rel="noopener noreferrer">[github]</a>
+    <span>[discord: achillaman]</span>
+</div>
+</div>

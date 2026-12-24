@@ -1,27 +1,17 @@
 ---
 layout: default
-title: "research"
-permalink: /research_logs/
+title: "Research"
+permalink: /research/
 ---
 
-<section class="page-hero">
-    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-    <p class="eyebrow">.:: INDEX ::.</p>
-    <h1>Research</h1>
-    <p class="page-lead">Technical research and vulnerability analysis.</p>
-    <div class="phrack-bar">-----------------------------------------------------------------------------</div>
-</section>
-
-<div class="post-list research-list">
+<p class="posts-label">[ research ]</p>
+<ul class="post-list">
     {% assign research_entries = site.research | sort: "date" | reverse %}
     {% for entry in research_entries %}
-    <a class="post-row" href="{{ entry.url | relative_url }}">
-        <span class="post-row-date">{{ entry.date | date: "%Y-%m-%d" }}</span>
-        <span class="post-row-main">
-            <span class="post-row-title">{{ entry.title }}</span>
-            <span class="post-row-meta">RESEARCH</span>
-            <span class="post-row-desc">{{ entry.description | default: entry.excerpt | strip_html | strip_newlines | truncatewords: 28 }}</span>
-        </span>
-    </a>
+    <li>
+        <a href="{{ entry.url | relative_url }}">[ {{ entry.title }}.md ]</a>
+        <div class="post-meta">{{ entry.date | date: "%Y-%m-%d" }}</div>
+        <p class="post-desc">{{ entry.description | default: entry.excerpt | strip_html | strip_newlines }}</p>
+    </li>
     {% endfor %}
-</div>
+</ul>
